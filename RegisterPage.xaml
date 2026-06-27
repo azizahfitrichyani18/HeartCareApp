@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="HeartCareApp.RegisterPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#F7F3FF"
+    Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <Grid Padding="32" RowDefinitions="Auto,*">
+
+            <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="4">
+                    <Label Text="Heart Rate"
+                           FontSize="30"
+                           FontAttributes="Bold"
+                           TextColor="#2B1B5A" />
+                    <Label Text="Monitoring System"
+                           FontSize="30"
+                           FontAttributes="Bold"
+                           TextColor="#FF5DAF" />
+                </HorizontalStackLayout>
+
+                <Label Text="DAFTAR"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="#8B5CF6"
+                       HorizontalOptions="Center" />
+            </VerticalStackLayout>
+
+            <Frame Grid.Row="1"
+                   Margin="0,30,0,0"
+                   Padding="26"
+                   BackgroundColor="White"
+                   CornerRadius="28"
+                   HasShadow="True"
+                   WidthRequest="430"
+                   HorizontalOptions="Center">
+
+                <VerticalStackLayout Spacing="14">
+
+                    <Entry x:Name="UsernameEntry"
+                           Placeholder="Masukkan Username"
+                           TextColor="#2B1B5A"
+                           PlaceholderColor="#9CA3AF"
+                           BackgroundColor="#FFFFFF" />
+
+                    <Entry x:Name="AgeEntry"
+                           Placeholder="Masukkan Umur"
+                           Keyboard="Numeric"
+                           TextColor="#2B1B5A"
+                           PlaceholderColor="#9CA3AF"
+                           BackgroundColor="#FFFFFF" />
+
+                    <Picker x:Name="GenderPicker"
+                            Title="Pilih Jenis Kelamin"
+                            TextColor="#2B1B5A"
+                            TitleColor="#9CA3AF"
+                            BackgroundColor="#FFFFFF">
+                        <Picker.Items>
+                            <x:String>Laki-laki</x:String>
+                            <x:String>Perempuan</x:String>
+                            <x:String>Tidak ingin menyebutkan</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <Entry x:Name="PasswordEntry"
+                           Placeholder="Masukkan Password"
+                           IsPassword="True"
+                           TextColor="#2B1B5A"
+                           PlaceholderColor="#9CA3AF"
+                           BackgroundColor="#FFFFFF" />
+
+                    <Entry x:Name="ConfirmPasswordEntry"
+                           Placeholder="Masukkan Password Sekali Lagi"
+                           IsPassword="True"
+                           TextColor="#2B1B5A"
+                           PlaceholderColor="#9CA3AF"
+                           BackgroundColor="#FFFFFF" />
+
+                    <Picker x:Name="RolePicker"
+                            Title="Pilih Role"
+                            TextColor="#2B1B5A"
+                            TitleColor="#9CA3AF"
+                            BackgroundColor="#FFFFFF">
+                        <Picker.Items>
+                            <x:String>Patient</x:String>
+                            <x:String>Admin</x:String>
+                            <x:String>Health Worker</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <Button Text="DAFTARKAN WAJAH"
+                            Margin="0,12,0,0"
+                            BackgroundColor="#C4A1FF"
+                            TextColor="#2B1B5A"
+                            FontAttributes="Bold"
+                            CornerRadius="22"
+                            HeightRequest="48"
+                            Clicked="OnFaceRegisterClicked" />
+
+                    <Label x:Name="FaceStatusLabel"
+                           Text="Status wajah: belum terdaftar"
+                           TextColor="#FF5DAF"
+                           FontSize="13"
+                           HorizontalOptions="Center" />
+
+                    <Button Text="DAFTAR"
+                            BackgroundColor="#E96D6D"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            CornerRadius="22"
+                            HeightRequest="48"
+                            Clicked="OnRegisterClicked" />
+
+                    <Button Text="KEMBALI KE LOGIN"
+                            BackgroundColor="Transparent"
+                            TextColor="#8B5CF6"
+                            FontAttributes="Bold"
+                            Clicked="OnBackToLoginClicked" />
+
+                    <Label Text="Catatan: Jenis kelamin disimpan sebagai data profil pengguna dan tidak digunakan sebagai penentu status BPM."
+                           TextColor="#6B7280"
+                           FontSize="12"
+                           HorizontalTextAlignment="Center"
+                           Margin="0,8,0,0" />
+
+                </VerticalStackLayout>
+            </Frame>
+        </Grid>
+    </ScrollView>
+</ContentPage>

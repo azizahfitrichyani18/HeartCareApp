@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="HeartCareApp.FaceRegisterPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#F8F5FF"
+    Title="Registrasi Wajah">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="36" Spacing="24">
+
+            <Label
+                Text="Heart Rate Monitoring System"
+                FontSize="34"
+                FontAttributes="Bold"
+                TextColor="#2E1065"
+                HorizontalOptions="Center" />
+
+            <Label
+                Text="DAFTARKAN WAJAH"
+                FontSize="26"
+                FontAttributes="Bold"
+                TextColor="#7C3AED"
+                HorizontalOptions="Center" />
+
+            <Border
+                BackgroundColor="White"
+                Stroke="#EEE7FF"
+                StrokeThickness="1"
+                Padding="28"
+                HorizontalOptions="Center"
+                WidthRequest="620">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="28" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="20">
+
+                    <Label
+                        x:Name="UserInfoLabel"
+                        Text="Registrasi wajah pengguna"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        TextColor="#2E1065"
+                        HorizontalTextAlignment="Center" />
+
+                    <Border
+                        BackgroundColor="#F3EFFF"
+                        Stroke="#DDD6FE"
+                        StrokeThickness="1"
+                        HeightRequest="280"
+                        Padding="14">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="24" />
+                        </Border.StrokeShape>
+
+                        <Grid>
+
+                            <Image
+                                x:Name="CapturedFaceImage"
+                                Aspect="AspectFill"
+                                IsVisible="False" />
+
+                            <VerticalStackLayout
+                                x:Name="CameraPlaceholderLayout"
+                                VerticalOptions="Center"
+                                HorizontalOptions="Center"
+                                Spacing="10">
+
+                                <Label
+                                    Text="📷"
+                                    FontSize="54"
+                                    HorizontalOptions="Center" />
+
+                                <Label
+                                    Text="Foto wajah belum diambil"
+                                    FontSize="18"
+                                    FontAttributes="Bold"
+                                    TextColor="#2E1065"
+                                    HorizontalTextAlignment="Center" />
+
+                                <Label
+                                    Text="Klik tombol Ambil Foto Wajah untuk membuka kamera."
+                                    FontSize="13"
+                                    TextColor="#7C6F9E"
+                                    HorizontalTextAlignment="Center" />
+
+                            </VerticalStackLayout>
+
+                        </Grid>
+                    </Border>
+
+                    <Label
+                        x:Name="StatusLabel"
+                        Text="Status: Menunggu pengambilan foto wajah."
+                        FontSize="14"
+                        TextColor="#7C6F9E"
+                        HorizontalTextAlignment="Center" />
+
+                    <Button
+                        x:Name="CaptureButton"
+                        Text="Ambil Foto Wajah"
+                        Clicked="OnCaptureFaceClicked"
+                        BackgroundColor="#EC4899"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="22"
+                        HeightRequest="54" />
+
+                    <Button
+                        x:Name="FinishButton"
+                        Text="Selesaikan Registrasi"
+                        Clicked="OnFinishRegisterClicked"
+                        BackgroundColor="#7C3AED"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="22"
+                        HeightRequest="54"
+                        IsEnabled="False" />
+
+                    <Button
+                        Text="Kembali"
+                        Clicked="OnBackClicked"
+                        BackgroundColor="Transparent"
+                        BorderColor="#7C3AED"
+                        BorderWidth="1"
+                        TextColor="#7C3AED"
+                        FontAttributes="Bold"
+                        CornerRadius="22"
+                        HeightRequest="50" />
+
+                    <Label
+                        Text="Pastikan hanya satu wajah terlihat, menghadap ke depan, tidak tertutup, dan pencahayaan cukup. Foto yang tidak memenuhi syarat tidak dapat disimpan sebagai template biometrik."
+                        FontSize="12"
+                        TextColor="#8B7DAE"
+                        HorizontalTextAlignment="Center" />
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

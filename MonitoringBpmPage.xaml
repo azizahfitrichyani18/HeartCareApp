@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="HeartCareApp.MonitoringBpmPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#F7F3FF"
+    Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <Grid Padding="32">
+
+            <VerticalStackLayout Spacing="22"
+                                 HorizontalOptions="Center"
+                                 WidthRequest="520">
+
+                <!-- HEADER -->
+                <VerticalStackLayout Spacing="6"
+                                     HorizontalOptions="Center">
+
+                    <Label Text="HeartCare"
+                           FontSize="34"
+                           FontAttributes="Bold"
+                           TextColor="#2B1B5A"
+                           HorizontalOptions="Center" />
+
+                    <Label Text="Monitoring Detak Jantung"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#8B5CF6"
+                           HorizontalOptions="Center" />
+
+                    <Label Text="Pemantauan BPM dan interpretasi kondisi pengguna"
+                           FontSize="13"
+                           TextColor="#6B7280"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+
+                <!-- CARD UTAMA -->
+                <Frame Padding="26"
+                       BackgroundColor="White"
+                       CornerRadius="28"
+                       HasShadow="True">
+
+                    <VerticalStackLayout Spacing="18">
+
+                        <Label Text="Data Monitoring"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="#2B1B5A"
+                               HorizontalOptions="Center" />
+
+                        <!-- BPM -->
+                        <Frame Padding="18"
+                               BackgroundColor="#F7F3FF"
+                               CornerRadius="22"
+                               HasShadow="False">
+
+                            <VerticalStackLayout Spacing="6">
+
+                                <Label Text="Nilai BPM"
+                                       FontSize="14"
+                                       TextColor="#6B7280"
+                                       HorizontalOptions="Center" />
+
+                                <Label x:Name="BpmLabel"
+                                       Text="BPM: -"
+                                       FontSize="34"
+                                       FontAttributes="Bold"
+                                       TextColor="#FF5DAF"
+                                       HorizontalOptions="Center" />
+
+                                <Label x:Name="StatusLabel"
+                                       Text="Status: -"
+                                       FontSize="17"
+                                       FontAttributes="Bold"
+                                       TextColor="#2B1B5A"
+                                       HorizontalOptions="Center" />
+
+                            </VerticalStackLayout>
+                        </Frame>
+
+                        <!-- AKTIVITAS -->
+                        <Picker x:Name="ActivityPicker"
+                                Title="Pilih Kondisi Aktivitas"
+                                TextColor="#2B1B5A"
+                                TitleColor="#9CA3AF"
+                                BackgroundColor="White">
+                            <Picker.Items>
+                                <x:String>Istirahat</x:String>
+                                <x:String>Aktivitas Ringan</x:String>
+                            </Picker.Items>
+                        </Picker>
+
+                        <!-- TOMBOL AMBIL DATA -->
+                        <Button Text="AMBIL DATA BPM"
+                                BackgroundColor="#E96D6D"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                CornerRadius="24"
+                                HeightRequest="50"
+                                Clicked="OnTakeBpmClicked" />
+
+                        <!-- INTERPRETASI KONDISI -->
+                        <Frame Padding="18"
+                               BackgroundColor="#FAF7FF"
+                               CornerRadius="22"
+                               HasShadow="False">
+
+                            <VerticalStackLayout Spacing="8">
+
+                                <Label Text="Interpretasi Kondisi"
+                                       FontSize="17"
+                                       FontAttributes="Bold"
+                                       TextColor="#8B5CF6" />
+
+                                <Label x:Name="ConditionLevelLabel"
+                                       Text="Tingkat Kondisi: -"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="#2B1B5A" />
+
+                                <Label x:Name="ConditionExplanationLabel"
+                                       Text="Keterangan: -"
+                                       FontSize="13"
+                                       TextColor="#6B7280"
+                                       LineBreakMode="WordWrap" />
+
+                            </VerticalStackLayout>
+                        </Frame>
+
+                        <!-- ANALISIS SISTEM -->
+                        <Frame Padding="18"
+                               BackgroundColor="#FFF5F8"
+                               CornerRadius="22"
+                               HasShadow="False">
+
+                            <VerticalStackLayout Spacing="8">
+
+                                <Label Text="Analisis Pendukung"
+                                       FontSize="17"
+                                       FontAttributes="Bold"
+                                       TextColor="#FF5DAF" />
+
+                                <Label x:Name="SystemAnalysisLabel"
+                                       Text="Hasil Analisis: -"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="#2B1B5A" />
+
+                                <Label x:Name="SystemConfidenceLabel"
+                                       Text="Tingkat Keyakinan Sistem: -"
+                                       FontSize="14"
+                                       TextColor="#6B7280" />
+
+                            </VerticalStackLayout>
+                        </Frame>
+
+                        <!-- PENJELASAN PENGGUNA -->
+                        <Frame Padding="18"
+                               BackgroundColor="#F3F4F6"
+                               CornerRadius="22"
+                               HasShadow="False">
+
+                            <VerticalStackLayout Spacing="8">
+
+                                <Label Text="Penjelasan untuk Pengguna"
+                                       FontSize="17"
+                                       FontAttributes="Bold"
+                                       TextColor="#2B1B5A" />
+
+                                <Label x:Name="UserExplanationLabel"
+                                       Text="Penjelasan: -"
+                                       FontSize="13"
+                                       TextColor="#4B5563"
+                                       LineBreakMode="WordWrap" />
+
+                            </VerticalStackLayout>
+                        </Frame>
+
+                        <!-- CATATAN -->
+                        <Label Text="Catatan: Hasil sistem bersifat monitoring dan indikasi awal, bukan diagnosis medis."
+                               FontSize="12"
+                               TextColor="#6B7280"
+                               HorizontalTextAlignment="Center"
+                               LineBreakMode="WordWrap" />
+
+                        <Label Text="Mode pengujian: nilai BPM masih menggunakan simulasi data sensor."
+                               FontSize="11"
+                               TextColor="#9CA3AF"
+                               HorizontalTextAlignment="Center"
+                               LineBreakMode="WordWrap" />
+
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- TOMBOL KEMBALI -->
+                <Button Text="KEMBALI KE DASHBOARD"
+                        BackgroundColor="Transparent"
+                        TextColor="#8B5CF6"
+                        FontAttributes="Bold"
+                        Clicked="OnBackClicked" />
+
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+</ContentPage>

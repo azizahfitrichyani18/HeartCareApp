@@ -1,0 +1,8 @@
+﻿# Gemini API key
+**/AppSecrets.cs
+
+# Visual Studio
+.vs/
+**/bin/
+**/obj/
+*.user

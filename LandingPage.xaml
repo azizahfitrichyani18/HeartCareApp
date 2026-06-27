@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="HeartCareApp.LandingPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#F8F5FF"
+    Title="HeartCare">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="42,34" Spacing="26">
+
+            <!-- HERO SECTION -->
+            <Border
+                BackgroundColor="#24104F"
+                StrokeThickness="0"
+                Padding="34">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="30" />
+                </Border.StrokeShape>
+
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="30">
+
+                    <VerticalStackLayout Grid.Column="0" Spacing="14">
+
+                        <Label
+                            Text="HeartCare"
+                            FontSize="42"
+                            FontAttributes="Bold"
+                            TextColor="White" />
+
+                        <Label
+                            Text="Heart Rate Monitoring System berbasis BPM, Rule-Based, Fuzzy, ANN, SQLite, dan Gemini AI Assistant."
+                            FontSize="18"
+                            TextColor="#DDD6FE"
+                            LineBreakMode="WordWrap" />
+
+                        <Label
+                            Text="Sistem ini dirancang untuk membantu pengguna memahami kondisi detak jantung secara lebih mudah, informatif, dan human-friendly."
+                            FontSize="15"
+                            TextColor="#C4B5FD"
+                            LineBreakMode="WordWrap" />
+
+                        <HorizontalStackLayout Spacing="14" Margin="0,18,0,0">
+
+                            <Button
+                                Text="Masuk ke Aplikasi"
+                                Clicked="OnLoginClicked"
+                                BackgroundColor="#EC4899"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                CornerRadius="22"
+                                WidthRequest="190"
+                                HeightRequest="52" />
+
+                            <Button
+                                Text="Daftar"
+                                Clicked="OnRegisterClicked"
+                                BackgroundColor="Transparent"
+                                BorderColor="#C4B5FD"
+                                BorderWidth="1"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                CornerRadius="22"
+                                WidthRequest="120"
+                                HeightRequest="52" />
+
+                        </HorizontalStackLayout>
+
+                    </VerticalStackLayout>
+
+                    <Border
+                        Grid.Column="1"
+                        WidthRequest="230"
+                        HeightRequest="230"
+                        BackgroundColor="#7C3AED"
+                        StrokeThickness="0"
+                        VerticalOptions="Center">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="34" />
+                        </Border.StrokeShape>
+
+                        <VerticalStackLayout
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                            Spacing="8">
+
+                            <Label
+                                Text="♥"
+                                FontSize="70"
+                                TextColor="#F9A8D4"
+                                HorizontalOptions="Center" />
+
+                            <Label
+                                Text="Smart BPM"
+                                FontSize="22"
+                                FontAttributes="Bold"
+                                TextColor="White"
+                                HorizontalTextAlignment="Center" />
+
+                            <Label
+                                Text="AI Assisted"
+                                FontSize="14"
+                                TextColor="#DDD6FE"
+                                HorizontalTextAlignment="Center" />
+
+                        </VerticalStackLayout>
+                    </Border>
+
+                </Grid>
+            </Border>
+
+            <!-- RESEARCH CARDS -->
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="22">
+
+                <!-- LATAR BELAKANG -->
+                <Border
+                    Grid.Column="0"
+                    BackgroundColor="White"
+                    Stroke="#EEE7FF"
+                    StrokeThickness="1"
+                    Padding="24">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="26" />
+                    </Border.StrokeShape>
+
+                    <VerticalStackLayout Spacing="13">
+
+                        <Label
+                            Text="01"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            TextColor="#EC4899" />
+
+                        <Label
+                            Text="Latar Belakang"
+                            FontSize="24"
+                            FontAttributes="Bold"
+                            TextColor="#2E1065" />
+
+                        <Label
+                            Text="Pemantauan detak jantung penting untuk membantu pengguna mengetahui kondisi awal tubuh, terutama saat terjadi peningkatan atau penurunan BPM yang tidak biasa."
+                            FontSize="15"
+                            TextColor="#6B5E8E"
+                            LineBreakMode="WordWrap" />
+
+                        <Label
+                            Text="Namun, angka BPM mentah sering sulit dipahami oleh pengguna awam karena tidak langsung menjelaskan apakah kondisi tersebut aman, perlu waspada, atau membutuhkan perhatian lebih lanjut."
+                            FontSize="15"
+                            TextColor="#6B5E8E"
+                            LineBreakMode="WordWrap" />
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- RESEARCH GAP -->
+                <Border
+                    Grid.Column="1"
+                    BackgroundColor="White"
+                    Stroke="#EEE7FF"
+                    StrokeThickness="1"
+                    Padding="24">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="26" />
+                    </Border.StrokeShape>
+
+                    <VerticalStackLayout Spacing="13">
+
+                        <Label
+                            Text="02"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            TextColor="#7C3AED" />
+
+                        <Label
+                            Text="Research Gap"
+                            FontSize="24"
+                            FontAttributes="Bold"
+                            TextColor="#2E1065" />
+
+                        <Label
+                            Text="Sebagian sistem monitoring detak jantung hanya menampilkan nilai BPM tanpa memberikan interpretasi risiko yang mudah dipahami oleh pengguna."
+                            FontSize="15"
+                            TextColor="#6B5E8E"
+                            LineBreakMode="WordWrap" />
+
+                        <Label
+                            Text="Selain itu, banyak aplikasi belum menggabungkan klasifikasi berbasis Rule-Based, Fuzzy, ANN, penyimpanan riwayat lokal, serta penjelasan berbasis AI dalam satu alur aplikasi yang terintegrasi."
+                            FontSize="15"
+                            TextColor="#6B5E8E"
+                            LineBreakMode="WordWrap" />
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- INOVASI -->
+                <Border
+                    Grid.Column="2"
+                    BackgroundColor="White"
+                    Stroke="#EEE7FF"
+                    StrokeThickness="1"
+                    Padding="24">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="26" />
+                    </Border.StrokeShape>
+
+                    <VerticalStackLayout Spacing="13">
+
+                        <Label
+                            Text="03"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            TextColor="#0EA5E9" />
+
+                        <Label
+                            Text="Inovasi"
+                            FontSize="24"
+                            FontAttributes="Bold"
+                            TextColor="#2E1065" />
+
+                        <Label
+                            Text="HeartCare mengintegrasikan monitoring BPM, klasifikasi Rule-Based, Fuzzy, dan ANN untuk memberikan gambaran kondisi detak jantung yang lebih informatif."
+                            FontSize="15"
+                            TextColor="#6B5E8E"
+                            LineBreakMode="WordWrap" />
+
+                        <Label
+                            Text="Sistem juga dilengkapi riwayat monitoring berbasis SQLite serta Gemini AI Assistant yang menjelaskan hasil monitoring dengan bahasa natural dan human-friendly."
+                            FontSize="15"
+                            TextColor="#6B5E8E"
+                            LineBreakMode="WordWrap" />
+
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+
+            <!-- METHOD / FEATURE SECTION -->
+            <Border
+                BackgroundColor="White"
+                Stroke="#EEE7FF"
+                StrokeThickness="1"
+                Padding="30">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="28" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="20">
+
+                    <Label
+                        Text="Alur Sistem HeartCare"
+                        FontSize="28"
+                        FontAttributes="Bold"
+                        TextColor="#2E1065" />
+
+                    <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="16">
+
+                        <Border Grid.Column="0" BackgroundColor="#FDF2F8" StrokeThickness="0" Padding="18">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="22" />
+                            </Border.StrokeShape>
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="1" FontSize="22" FontAttributes="Bold" TextColor="#EC4899" />
+                                <Label Text="Input BPM" FontSize="18" FontAttributes="Bold" TextColor="#2E1065" />
+                                <Label Text="Data BPM diperoleh dari sensor atau simulasi monitoring." FontSize="13" TextColor="#6B5E8E" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border Grid.Column="1" BackgroundColor="#F5F3FF" StrokeThickness="0" Padding="18">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="22" />
+                            </Border.StrokeShape>
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="2" FontSize="22" FontAttributes="Bold" TextColor="#7C3AED" />
+                                <Label Text="Klasifikasi" FontSize="18" FontAttributes="Bold" TextColor="#2E1065" />
+                                <Label Text="Rule-Based, Fuzzy, dan ANN mengolah status kondisi BPM." FontSize="13" TextColor="#6B5E8E" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border Grid.Column="2" BackgroundColor="#EFF6FF" StrokeThickness="0" Padding="18">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="22" />
+                            </Border.StrokeShape>
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="3" FontSize="22" FontAttributes="Bold" TextColor="#2563EB" />
+                                <Label Text="Riwayat" FontSize="18" FontAttributes="Bold" TextColor="#2E1065" />
+                                <Label Text="Hasil monitoring disimpan ke SQLite agar tetap tersedia saat aplikasi dibuka kembali." FontSize="13" TextColor="#6B5E8E" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border Grid.Column="3" BackgroundColor="#F0FDF4" StrokeThickness="0" Padding="18">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="22" />
+                            </Border.StrokeShape>
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="4" FontSize="22" FontAttributes="Bold" TextColor="#16A34A" />
+                                <Label Text="AI Assistant" FontSize="18" FontAttributes="Bold" TextColor="#2E1065" />
+                                <Label Text="Gemini AI menjelaskan hasil monitoring dengan bahasa yang lebih mudah dipahami." FontSize="13" TextColor="#6B5E8E" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- FOOTER CTA -->
+            <Border
+                BackgroundColor="#7C3AED"
+                StrokeThickness="0"
+                Padding="28">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="28" />
+                </Border.StrokeShape>
+
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="20">
+
+                    <VerticalStackLayout Grid.Column="0" Spacing="6">
+                        <Label
+                            Text="Mulai gunakan HeartCare"
+                            FontSize="24"
+                            FontAttributes="Bold"
+                            TextColor="White" />
+
+                        <Label
+                            Text="Masuk untuk melakukan monitoring BPM, melihat riwayat, dan menggunakan HeartCare AI Assistant."
+                            FontSize="14"
+                            TextColor="#DDD6FE" />
+                    </VerticalStackLayout>
+
+                    <Button
+                        Grid.Column="1"
+                        Text="Login Sekarang"
+                        Clicked="OnLoginClicked"
+                        BackgroundColor="White"
+                        TextColor="#7C3AED"
+                        FontAttributes="Bold"
+                        CornerRadius="22"
+                        WidthRequest="170"
+                        HeightRequest="52"
+                        VerticalOptions="Center" />
+
+                </Grid>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HeartCareApp.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <Color x:Key="BgPastel">#F7F3FF</Color>
+            <Color x:Key="PurpleDark">#2B1B5A</Color>
+            <Color x:Key="PurpleMain">#8B5CF6</Color>
+            <Color x:Key="PurpleSoft">#E9D5FF</Color>
+            <Color x:Key="PurpleVerySoft">#F3E8FF</Color>
+            <Color x:Key="PinkSoft">#FFD6EC</Color>
+            <Color x:Key="PinkAccent">#FF5DAF</Color>
+            <Color x:Key="DangerSoft">#E96D6D</Color>
+            <Color x:Key="BlueAccent">#06B6D4</Color>
+            <Color x:Key="TextMuted">#7C7197</Color>
+            <Color x:Key="SuccessPastel">#BBF7D0</Color>
+            <Color x:Key="WarningPastel">#FEF3C7</Color>
+            <Color x:Key="GrayPastel">#E5E7EB</Color>
+
+            <LinearGradientBrush x:Key="PastelBackgroundBrush" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#F7F3FF" Offset="0.0" />
+                <GradientStop Color="#E9D5FF" Offset="0.48" />
+                <GradientStop Color="#FFD6EC" Offset="1.0" />
+            </LinearGradientBrush>
+
+            <Style TargetType="ContentPage">
+                <Setter Property="BackgroundColor" Value="{StaticResource BgPastel}" />
+            </Style>
+
+            <Style x:Key="TitleHeartStyle" TargetType="Label">
+                <Setter Property="FontFamily" Value="PoppinsBold" />
+                <Setter Property="FontSize" Value="34" />
+                <Setter Property="HorizontalTextAlignment" Value="Center" />
+            </Style>
+
+            <Style x:Key="SectionTitleStyle" TargetType="Label">
+                <Setter Property="FontFamily" Value="PoppinsBold" />
+                <Setter Property="FontSize" Value="26" />
+                <Setter Property="TextColor" Value="{StaticResource PurpleMain}" />
+                <Setter Property="HorizontalTextAlignment" Value="Center" />
+            </Style>
+
+            <Style x:Key="InputEntryStyle" TargetType="Entry">
+                <Setter Property="FontFamily" Value="PoppinsRegular" />
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="TextColor" Value="{StaticResource PurpleDark}" />
+                <Setter Property="PlaceholderColor" Value="#A9A1B8" />
+                <Setter Property="BackgroundColor" Value="Transparent" />
+            </Style>
+
+            <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="#C4A1FF" />
+                <Setter Property="TextColor" Value="{StaticResource PurpleDark}" />
+                <Setter Property="FontFamily" Value="PoppinsBold" />
+                <Setter Property="CornerRadius" Value="20" />
+                <Setter Property="HeightRequest" Value="52" />
+            </Style>
+
+            <Style x:Key="DangerButtonStyle" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource DangerSoft}" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="FontFamily" Value="PoppinsBold" />
+                <Setter Property="CornerRadius" Value="18" />
+                <Setter Property="HeightRequest" Value="46" />
+            </Style>
+
+            <Style x:Key="SmallMutedLabel" TargetType="Label">
+                <Setter Property="FontFamily" Value="PoppinsRegular" />
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="TextColor" Value="{StaticResource TextMuted}" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="HeartCareApp.PatientDashboardPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#F8F5FF"
+    Title="Patient Dashboard">
+
+    <Grid ColumnDefinitions="230,*">
+
+        <!-- SIDEBAR -->
+        <Border
+            Grid.Column="0"
+            BackgroundColor="#24104F"
+            StrokeThickness="0">
+
+            <VerticalStackLayout Padding="24,28" Spacing="18">
+
+                <Button
+                    Text="💬 Chat AI"
+                    Clicked="OnChatAiClicked"
+                    BackgroundColor="#8B5CF6"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="10"
+                    HeightRequest="52" />
+
+                <Label
+                    Text="Heart Rate Monitoring System"
+                    TextColor="#C4B5FD"
+                    FontSize="13"
+                    HorizontalTextAlignment="Center" />
+
+                <BoxView HeightRequest="22" Opacity="0" />
+
+                <Button
+                    Text="♡ Dashboard"
+                    Clicked="OnDashboardClicked"
+                    BackgroundColor="#7C3AED"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="24"
+                    HeightRequest="56" />
+
+                <Button
+                    Text="〽 Monitoring BPM"
+                    Clicked="OnMonitoringClicked"
+                    BackgroundColor="#2E1065"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="24"
+                    HeightRequest="56" />
+
+                <Button
+                    Text="◴ Riwayat"
+                    Clicked="OnHistoryClicked"
+                    BackgroundColor="#2E1065"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="24"
+                    HeightRequest="56" />
+
+                <Button
+                    Text="⚙ Pengaturan"
+                    Clicked="OnSettingsClicked"
+                    BackgroundColor="#2E1065"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="24"
+                    HeightRequest="56" />
+
+                <VerticalStackLayout VerticalOptions="EndAndExpand">
+                    <Button
+                        Text="Logout"
+                        Clicked="OnLogoutClicked"
+                        BackgroundColor="Transparent"
+                        BorderColor="#C4B5FD"
+                        BorderWidth="1"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="24"
+                        HeightRequest="52" />
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- MAIN CONTENT -->
+        <ScrollView Grid.Column="1">
+            <VerticalStackLayout Padding="48,34" Spacing="28">
+
+                <!-- HEADER -->
+                <Border
+                    BackgroundColor="White"
+                    Stroke="#EEE7FF"
+                    StrokeThickness="1"
+                    Padding="32,26">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="28" />
+                    </Border.StrokeShape>
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label
+                            x:Name="GreetingLabel"
+                            Text="Halo, Pengguna"
+                            FontSize="32"
+                            FontAttributes="Bold"
+                            TextColor="#2E1065" />
+
+                        <Label
+                            Text="Selamat datang di dashboard pemantauan detak jantung HeartCare."
+                            FontSize="15"
+                            TextColor="#7C6F9E" />
+
+                        <Label
+                            Text="Klasifikasi BPM difokuskan untuk pengguna dewasa dalam kondisi istirahat dan bukan diagnosis medis."
+                            FontSize="14"
+                            TextColor="#7C6F9E" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- SUMMARY CARDS -->
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="22">
+
+                    <!-- BPM CARD -->
+                    <Border
+                        Grid.Column="0"
+                        BackgroundColor="White"
+                        Stroke="#EEE7FF"
+                        StrokeThickness="1"
+                        Padding="30">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="28" />
+                        </Border.StrokeShape>
+
+                        <VerticalStackLayout Spacing="16">
+                            <Label
+                                Text="♥"
+                                FontSize="28"
+                                TextColor="#EC4899" />
+
+                            <Label
+                                Text="Detak Jantung Terakhir"
+                                FontSize="15"
+                                TextColor="#7C6F9E" />
+
+                            <Label
+                                x:Name="BpmValueLabel"
+                                Text="-- BPM"
+                                FontSize="32"
+                                FontAttributes="Bold"
+                                TextColor="#2E1065" />
+
+                            <Label
+                                x:Name="LatestBpmLabel"
+                                Text="-- BPM"
+                                IsVisible="False" />
+
+                            <Label
+                                x:Name="BpmLabel"
+                                Text="--"
+                                IsVisible="False" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- STATUS CARD -->
+                    <Border
+                        Grid.Column="1"
+                        BackgroundColor="White"
+                        Stroke="#EEE7FF"
+                        StrokeThickness="1"
+                        Padding="30">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="28" />
+                        </Border.StrokeShape>
+
+                        <VerticalStackLayout Spacing="16">
+                            <Label
+                                Text="✓"
+                                FontSize="30"
+                                TextColor="#7C3AED" />
+
+                            <Label
+                                Text="Status Risiko"
+                                FontSize="15"
+                                TextColor="#7C6F9E" />
+
+                            <Label
+                                x:Name="RiskStatusLabel"
+                                Text="Belum ada data"
+                                FontSize="25"
+                                FontAttributes="Bold"
+                                TextColor="#2E1065" />
+
+                            <Label
+                                x:Name="StatusValueLabel"
+                                Text="Belum ada data"
+                                IsVisible="False" />
+
+                            <Label
+                                x:Name="RuleBasedValueLabel"
+                                Text="Belum ada data"
+                                IsVisible="False" />
+
+                            <Label
+                                x:Name="RuleBasedLabel"
+                                Text="Belum ada data"
+                                IsVisible="False" />
+
+                            <Label
+                                x:Name="FuzzyValueLabel"
+                                Text="Belum ada data"
+                                IsVisible="False" />
+
+                            <Label
+                                x:Name="FuzzyLabel"
+                                Text="Belum ada data"
+                                IsVisible="False" />
+
+                            <Label
+                                x:Name="AnnValueLabel"
+                                Text="Belum ada data"
+                                IsVisible="False" />
+
+                            <Label
+                                x:Name="AnnLabel"
+                                Text="Belum ada data"
+                                IsVisible="False" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- SENSOR CARD -->
+                    <Border
+                        Grid.Column="2"
+                        BackgroundColor="White"
+                        Stroke="#EEE7FF"
+                        StrokeThickness="1"
+                        Padding="30">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="28" />
+                        </Border.StrokeShape>
+
+                        <VerticalStackLayout Spacing="16">
+                            <Label
+                                Text="⌁"
+                                FontSize="30"
+                                TextColor="#0EA5E9" />
+
+                            <Label
+                                Text="Status Sensor"
+                                FontSize="15"
+                                TextColor="#7C6F9E" />
+
+                            <Label
+                                x:Name="SensorStatusLabel"
+                                Text="Not Connected"
+                                FontSize="27"
+                                FontAttributes="Bold"
+                                TextColor="#2E1065" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                </Grid>
+
+                <!-- MONITORING SECTION -->
+                <Border
+                    BackgroundColor="White"
+                    Stroke="#EEE7FF"
+                    StrokeThickness="1"
+                    Padding="34,28">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="28" />
+                    </Border.StrokeShape>
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="20">
+                        <VerticalStackLayout Grid.Column="0" Spacing="8">
+                            <Label
+                                Text="Mulai Monitoring"
+                                FontSize="30"
+                                FontAttributes="Bold"
+                                TextColor="#2E1065" />
+
+                            <Label
+                                Text="Ambil data BPM terbaru dari sensor MAX30102 secara real-time atau simulasi data ketika sensor belum tersambung."
+                                FontSize="15"
+                                TextColor="#7C6F9E"
+                                LineBreakMode="WordWrap" />
+                        </VerticalStackLayout>
+
+                        <Button
+                            Grid.Column="1"
+                            Text="Mulai Sekarang"
+                            Clicked="OnMonitoringClicked"
+                            BackgroundColor="#EC4899"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            CornerRadius="24"
+                            WidthRequest="210"
+                            HeightRequest="58"
+                            VerticalOptions="Center" />
+                    </Grid>
+                </Border>
+
+                <!-- HISTORY SECTION -->
+                <Border
+                    BackgroundColor="White"
+                    Stroke="#EEE7FF"
+                    StrokeThickness="1"
+                    Padding="34,30">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="28" />
+                    </Border.StrokeShape>
+
+                    <VerticalStackLayout Spacing="20">
+
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label
+                                x:Name="HistoryTitleLabel"
+                                Text="Riwayat Monitoring Terakhir"
+                                FontSize="30"
+                                FontAttributes="Bold"
+                                TextColor="#2E1065"
+                                VerticalOptions="Center" />
+
+                            <Button
+                                Grid.Column="1"
+                                Text="Lihat Semua"
+                                Clicked="OnHistoryClicked"
+                                BackgroundColor="#7C3AED"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                CornerRadius="20"
+                                WidthRequest="140"
+                                HeightRequest="52" />
+                        </Grid>
+
+                        <Label
+                            x:Name="EmptyHistoryLabel"
+                            Text="Belum ada riwayat monitoring"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="#8B7DAE"
+                            HorizontalOptions="Center"
+                            HorizontalTextAlignment="Center"
+                            Margin="0,36,0,0" />
+
+                        <Label
+                            x:Name="HistorySummaryLabel"
+                            Text="Ambil data BPM terlebih dahulu untuk menampilkan riwayat."
+                            FontSize="14"
+                            TextColor="#A1A1AA"
+                            HorizontalOptions="Center"
+                            HorizontalTextAlignment="Center" />
+
+                        <Label
+                            x:Name="HistoryBpmLabel"
+                            Text=""
+                            IsVisible="False" />
+
+                        <Label
+                            x:Name="HistoryRuleBasedLabel"
+                            Text=""
+                            IsVisible="False" />
+
+                        <Label
+                            x:Name="HistoryFuzzyLabel"
+                            Text=""
+                            IsVisible="False" />
+
+                        <Label
+                            x:Name="HistoryAnnLabel"
+                            Text=""
+                            IsVisible="False" />
+
+                        <Label
+                            x:Name="HistoryTimeLabel"
+                            Text=""
+                            IsVisible="False" />
+
+                        <VerticalStackLayout
+                            x:Name="HistoryListLayout"
+                            Spacing="12" />
+
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
+</ContentPage>

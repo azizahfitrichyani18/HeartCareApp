@@ -1,0 +1,1 @@
+This folder can store raw assets for HeartCareApp.

@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="HeartCareApp.AdminDashboardPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#F7F3FF"
+    Shell.NavBarIsVisible="False">
+
+    <Grid ColumnDefinitions="280,*">
+
+        <!-- SIDEBAR -->
+        <Grid Grid.Column="0"
+              BackgroundColor="#2B1B5A"
+              Padding="28"
+              RowDefinitions="Auto,*,Auto">
+
+            <VerticalStackLayout Grid.Row="0" Spacing="4">
+                <Label Text="HeartCare"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="White" />
+
+                <Label Text="Dashboard Admin"
+                       FontSize="13"
+                       TextColor="#D8CCFF" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="1"
+                                 Spacing="16"
+                                 Margin="0,48,0,0">
+
+                <Button Text="♡ Dashboard"
+                        BackgroundColor="#8B5CF6"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="20"
+                        HeightRequest="48"
+                        HorizontalOptions="Fill"
+                        Clicked="OnDashboardClicked" />
+
+                <Button Text="↻ Refresh Data"
+                        BackgroundColor="Transparent"
+                        TextColor="#E7DDFF"
+                        FontAttributes="Bold"
+                        CornerRadius="20"
+                        HeightRequest="48"
+                        HorizontalOptions="Fill"
+                        Clicked="OnRefreshClicked" />
+
+                <Button Text="👥 Data Pengguna"
+                        BackgroundColor="Transparent"
+                        TextColor="#E7DDFF"
+                        FontAttributes="Bold"
+                        CornerRadius="20"
+                        HeightRequest="48"
+                        HorizontalOptions="Fill"
+                        Clicked="OnUsersClicked" />
+
+                <Button Text="🧹 Hapus Data Demo"
+                        BackgroundColor="Transparent"
+                        TextColor="#FFD6ED"
+                        FontAttributes="Bold"
+                        CornerRadius="20"
+                        HeightRequest="48"
+                        HorizontalOptions="Fill"
+                        Clicked="OnClearDemoDataClicked" />
+
+            </VerticalStackLayout>
+
+            <Button Grid.Row="2"
+                    Text="Logout"
+                    BackgroundColor="Transparent"
+                    BorderColor="#D8CCFF"
+                    BorderWidth="1"
+                    TextColor="White"
+                    CornerRadius="20"
+                    HeightRequest="42"
+                    Clicked="OnLogoutClicked" />
+        </Grid>
+
+        <!-- MAIN CONTENT -->
+        <ScrollView Grid.Column="1">
+            <VerticalStackLayout Padding="34"
+                                 Spacing="24">
+
+                <!-- HEADER -->
+                <Frame Padding="28"
+                       BackgroundColor="White"
+                       CornerRadius="26"
+                       HasShadow="False">
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label x:Name="GreetingLabel"
+                               Text="Halo, Admin"
+                               FontSize="30"
+                               FontAttributes="Bold"
+                               TextColor="#2B1B5A" />
+
+                        <Label Text="Dashboard ini digunakan untuk memantau akun, role pengguna, dan status sistem HeartCare."
+                               FontSize="15"
+                               TextColor="#8B7AA8" />
+
+                        <Label Text="Admin mengelola sistem, bukan melakukan interpretasi medis terhadap hasil BPM."
+                               FontSize="13"
+                               TextColor="#8B7AA8" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- SUMMARY CARDS -->
+                <Grid ColumnDefinitions="*,*,*,*"
+                      ColumnSpacing="18">
+
+                    <Frame Grid.Column="0"
+                           Padding="22"
+                           BackgroundColor="White"
+                           CornerRadius="24"
+                           HasShadow="False"
+                           HeightRequest="145">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="👥"
+                                   FontSize="26" />
+
+                            <Label Text="Total Akun"
+                                   FontSize="14"
+                                   TextColor="#8B7AA8" />
+
+                            <Label x:Name="TotalUsersLabel"
+                                   Text="0"
+                                   FontSize="28"
+                                   FontAttributes="Bold"
+                                   TextColor="#2B1B5A" />
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Frame Grid.Column="1"
+                           Padding="22"
+                           BackgroundColor="White"
+                           CornerRadius="24"
+                           HasShadow="False"
+                           HeightRequest="145">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="♡"
+                                   FontSize="26"
+                                   TextColor="#FF5DAF" />
+
+                            <Label Text="Pasien"
+                                   FontSize="14"
+                                   TextColor="#8B7AA8" />
+
+                            <Label x:Name="TotalPatientsLabel"
+                                   Text="0"
+                                   FontSize="28"
+                                   FontAttributes="Bold"
+                                   TextColor="#2B1B5A" />
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Frame Grid.Column="2"
+                           Padding="22"
+                           BackgroundColor="White"
+                           CornerRadius="24"
+                           HasShadow="False"
+                           HeightRequest="145">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="✚"
+                                   FontSize="26"
+                                   TextColor="#00B8D9" />
+
+                            <Label Text="Tenaga Kesehatan"
+                                   FontSize="14"
+                                   TextColor="#8B7AA8" />
+
+                            <Label x:Name="TotalHealthWorkersLabel"
+                                   Text="0"
+                                   FontSize="28"
+                                   FontAttributes="Bold"
+                                   TextColor="#2B1B5A" />
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Frame Grid.Column="3"
+                           Padding="22"
+                           BackgroundColor="White"
+                           CornerRadius="24"
+                           HasShadow="False"
+                           HeightRequest="145">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="♥"
+                                   FontSize="26"
+                                   TextColor="#8B5CF6" />
+
+                            <Label Text="Total Monitoring"
+                                   FontSize="14"
+                                   TextColor="#8B7AA8" />
+
+                            <Label x:Name="TotalMonitoringLabel"
+                                   Text="0"
+                                   FontSize="28"
+                                   FontAttributes="Bold"
+                                   TextColor="#2B1B5A" />
+                        </VerticalStackLayout>
+                    </Frame>
+
+                </Grid>
+
+                <!-- USERS -->
+                <Frame Padding="28"
+                       BackgroundColor="White"
+                       CornerRadius="24"
+                       HasShadow="False"
+                       MinimumHeightRequest="340">
+
+                    <VerticalStackLayout Spacing="16">
+
+                        <Label Text="Data Pengguna"
+                               FontSize="25"
+                               FontAttributes="Bold"
+                               TextColor="#2B1B5A" />
+
+                        <CollectionView x:Name="UsersCollection"
+                                        HeightRequest="290">
+
+                            <CollectionView.EmptyView>
+                                <Label Text="Belum ada akun pengguna."
+                                       FontSize="15"
+                                       TextColor="#8B7AA8"
+                                       HorizontalTextAlignment="Center" />
+                            </CollectionView.EmptyView>
+
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Frame Padding="14"
+                                           Margin="0,6"
+                                           BackgroundColor="#F7F3FF"
+                                           CornerRadius="18"
+                                           HasShadow="False">
+
+                                        <Grid ColumnDefinitions="180,150,120,*,140">
+                                            <Label Text="{Binding Username}"
+                                                   FontSize="16"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#2B1B5A"
+                                                   VerticalOptions="Center" />
+
+                                            <Label Grid.Column="1"
+                                                   Text="{Binding Role}"
+                                                   FontSize="14"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#8B5CF6"
+                                                   VerticalOptions="Center" />
+
+                                            <Label Grid.Column="2"
+                                                   Text="{Binding AgeText}"
+                                                   FontSize="13"
+                                                   TextColor="#6B7280"
+                                                   VerticalOptions="Center" />
+
+                                            <Label Grid.Column="3"
+                                                   Text="{Binding DetailText}"
+                                                   FontSize="12"
+                                                   TextColor="#6B7280"
+                                                   LineBreakMode="WordWrap"
+                                                   VerticalOptions="Center" />
+
+                                            <Label Grid.Column="4"
+                                                   Text="{Binding StatusText}"
+                                                   FontSize="12"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#2B1B5A"
+                                                   HorizontalTextAlignment="End"
+                                                   VerticalOptions="Center" />
+                                        </Grid>
+                                    </Frame>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- SYSTEM INFO -->
+                <Frame Padding="28"
+                       BackgroundColor="White"
+                       CornerRadius="24"
+                       HasShadow="False">
+
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Status Sistem"
+                               FontSize="25"
+                               FontAttributes="Bold"
+                               TextColor="#2B1B5A" />
+
+                        <Label x:Name="SystemStatusLabel"
+                               Text="Sistem aktif"
+                               FontSize="15"
+                               TextColor="#6B7280" />
+
+                        <Label Text="Catatan: Data monitoring pada prototype ini masih disimpan sebagai data lokal/sementara untuk kebutuhan pengujian aplikasi."
+                               FontSize="12"
+                               TextColor="#9CA3AF"
+                               LineBreakMode="WordWrap" />
+                    </VerticalStackLayout>
+                </Frame>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

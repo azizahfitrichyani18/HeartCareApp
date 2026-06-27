@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="HeartCareApp.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#F8F5FF"
+    Title="Login">
+
+    <Grid ColumnDefinitions="*,*" RowDefinitions="*">
+
+        <!-- LEFT HERO -->
+        <Border
+            Grid.Column="0"
+            BackgroundColor="#24104F"
+            StrokeThickness="0">
+
+            <VerticalStackLayout
+                Padding="60"
+                Spacing="24"
+                VerticalOptions="Center">
+
+                <Label
+                    Text="♥"
+                    FontSize="74"
+                    TextColor="#EC4899" />
+
+                <Label
+                    Text="HeartCare"
+                    FontSize="46"
+                    FontAttributes="Bold"
+                    TextColor="White" />
+
+                <Label
+                    Text="Heart Rate Monitoring System"
+                    FontSize="22"
+                    FontAttributes="Bold"
+                    TextColor="#DDD6FE" />
+
+                <Label
+                    Text="Sistem monitoring detak jantung berbasis BPM, Rule-Based, Fuzzy, ANN, SQLite, dan Gemini AI Assistant."
+                    FontSize="17"
+                    TextColor="#C4B5FD"
+                    LineBreakMode="WordWrap" />
+
+                <Border
+                    BackgroundColor="#3B1A78"
+                    StrokeThickness="0"
+                    Padding="22"
+                    Margin="0,18,0,0">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="22" />
+                    </Border.StrokeShape>
+
+                    <VerticalStackLayout Spacing="10">
+                        <Label
+                            Text="Fitur Utama"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            TextColor="White" />
+
+                        <Label
+                            Text="• Monitoring BPM"
+                            FontSize="15"
+                            TextColor="#DDD6FE" />
+
+                        <Label
+                            Text="• Klasifikasi Rule-Based, Fuzzy, dan ANN"
+                            FontSize="15"
+                            TextColor="#DDD6FE" />
+
+                        <Label
+                            Text="• Riwayat monitoring tersimpan"
+                            FontSize="15"
+                            TextColor="#DDD6FE" />
+
+                        <Label
+                            Text="• Chat AI berbasis Gemini"
+                            FontSize="15"
+                            TextColor="#DDD6FE" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- RIGHT LOGIN FORM -->
+        <Grid
+            Grid.Column="1"
+            BackgroundColor="#F8F5FF"
+            Padding="70">
+
+            <Border
+                BackgroundColor="White"
+                Stroke="#EEE7FF"
+                StrokeThickness="1"
+                Padding="42"
+                VerticalOptions="Center">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="32" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="22">
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label
+                            Text="Selamat Datang"
+                            FontSize="34"
+                            FontAttributes="Bold"
+                            TextColor="#2E1065" />
+
+                        <Label
+                            Text="Masuk ke akun HeartCare untuk melanjutkan monitoring."
+                            FontSize="15"
+                            TextColor="#7C6F9E"
+                            LineBreakMode="WordWrap" />
+                    </VerticalStackLayout>
+
+                    <!-- USERNAME -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label
+                            Text="Username"
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            TextColor="#2E1065" />
+
+                        <Border
+                            BackgroundColor="#F8F5FF"
+                            Stroke="#E9D5FF"
+                            StrokeThickness="1"
+                            Padding="14,4">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="16" />
+                            </Border.StrokeShape>
+
+                            <Entry
+                                x:Name="UsernameEntry"
+                                Placeholder="Masukkan username"
+                                PlaceholderColor="#A1A1AA"
+                                TextColor="#2E1065"
+                                BackgroundColor="Transparent"
+                                FontSize="15" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- PASSWORD -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label
+                            Text="Password"
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            TextColor="#2E1065" />
+
+                        <Border
+                            BackgroundColor="#F8F5FF"
+                            Stroke="#E9D5FF"
+                            StrokeThickness="1"
+                            Padding="14,4">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="16" />
+                            </Border.StrokeShape>
+
+                            <Entry
+                                x:Name="PasswordEntry"
+                                Placeholder="Masukkan password"
+                                PlaceholderColor="#A1A1AA"
+                                TextColor="#2E1065"
+                                BackgroundColor="Transparent"
+                                IsPassword="True"
+                                FontSize="15" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- ROLE -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label
+                            Text="Role"
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            TextColor="#2E1065" />
+
+                        <Border
+                            BackgroundColor="#F8F5FF"
+                            Stroke="#E9D5FF"
+                            StrokeThickness="1"
+                            Padding="14,4">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="16" />
+                            </Border.StrokeShape>
+
+                            <Picker
+                                x:Name="RolePicker"
+                                Title="Pilih role"
+                                TextColor="#2E1065"
+                                TitleColor="#A1A1AA"
+                                BackgroundColor="Transparent"
+                                FontSize="15">
+
+                                <Picker.Items>
+                                    <x:String>Patient</x:String>
+                                    <x:String>Admin</x:String>
+                                    <x:String>Health Worker</x:String>
+                                </Picker.Items>
+
+                            </Picker>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- LOGIN BUTTON -->
+                    <Button
+                        Text="Login"
+                        Clicked="OnLoginClicked"
+                        BackgroundColor="#7C3AED"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="20"
+                        HeightRequest="54"
+                        FontSize="16"
+                        Margin="0,8,0,0" />
+
+                    <!-- REGISTER BUTTON -->
+                    <Button
+                        Text="Belum punya akun? Daftar"
+                        Clicked="OnRegisterClicked"
+                        BackgroundColor="Transparent"
+                        TextColor="#EC4899"
+                        FontAttributes="Bold"
+                        HeightRequest="44"
+                        FontSize="14" />
+
+                    <Label
+                        Text="HeartCare membantu membaca data awal, bukan menggantikan diagnosis dokter."
+                        FontSize="12"
+                        TextColor="#A1A1AA"
+                        HorizontalTextAlignment="Center"
+                        Margin="0,8,0,0" />
+
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="HeartCareApp.AiChatPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="HeartCare AI"
+    BackgroundColor="#F5F7FA">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="18" RowSpacing="14">
+
+        <!-- DATA PASIEN -->
+        <Border
+            Grid.Row="0"
+            BackgroundColor="White"
+            Stroke="#E2E8F0"
+            StrokeThickness="1"
+            Padding="20">
+
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="22" />
+            </Border.StrokeShape>
+
+            <VerticalStackLayout Spacing="12">
+
+                <Label
+                    Text="Data Analisis Pasien"
+                    FontSize="22"
+                    FontAttributes="Bold"
+                    TextColor="#0F172A" />
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="8">
+
+                    <Label Grid.Row="0" Grid.Column="0" Text="BPM" TextColor="#64748B" FontSize="15" />
+                    <Label x:Name="BpmLabel" Grid.Row="0" Grid.Column="1" Text="-" TextColor="#DC2626" FontAttributes="Bold" FontSize="15" />
+
+                    <Label Grid.Row="1" Grid.Column="0" Text="Rule-Based" TextColor="#64748B" FontSize="15" />
+                    <Label x:Name="RuleBasedLabel" Grid.Row="1" Grid.Column="1" Text="-" TextColor="#2563EB" FontAttributes="Bold" FontSize="15" />
+
+                    <Label Grid.Row="2" Grid.Column="0" Text="Fuzzy" TextColor="#64748B" FontSize="15" />
+                    <Label x:Name="FuzzyLabel" Grid.Row="2" Grid.Column="1" Text="-" TextColor="#9333EA" FontAttributes="Bold" FontSize="15" />
+
+                    <Label Grid.Row="3" Grid.Column="0" Text="ANN" TextColor="#64748B" FontSize="15" />
+                    <Label x:Name="AnnLabel" Grid.Row="3" Grid.Column="1" Text="-" TextColor="#16A34A" FontAttributes="Bold" FontSize="15" />
+
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- CHAT AREA -->
+        <Border
+            Grid.Row="1"
+            BackgroundColor="White"
+            Stroke="#E2E8F0"
+            StrokeThickness="1"
+            Padding="18">
+
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="22" />
+            </Border.StrokeShape>
+
+            <Grid RowDefinitions="Auto,*" RowSpacing="12">
+
+                <VerticalStackLayout Grid.Row="0" Spacing="3">
+                    <Label
+                        Text="HeartCare AI Assistant"
+                        FontSize="22"
+                        FontAttributes="Bold"
+                        TextColor="#0F172A" />
+
+                    <Label
+                        Text="Chat konsultasi singkat berdasarkan hasil monitoring jantung."
+                        FontSize="14"
+                        TextColor="#64748B" />
+                </VerticalStackLayout>
+
+                <ScrollView
+                    x:Name="ChatScrollView"
+                    Grid.Row="1">
+
+                    <VerticalStackLayout
+                        x:Name="ChatMessagesLayout"
+                        Spacing="12"
+                        Padding="4,10,4,10" />
+
+                </ScrollView>
+
+            </Grid>
+        </Border>
+
+        <!-- INPUT AREA -->
+        <Border
+            Grid.Row="2"
+            BackgroundColor="White"
+            Stroke="#E2E8F0"
+            StrokeThickness="1"
+            Padding="12">
+
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="22" />
+            </Border.StrokeShape>
+
+            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="12">
+
+                <Editor
+                    x:Name="UserInputEntry"
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Placeholder="Tulis pertanyaanmu di sini..."
+                    AutoSize="TextChanges"
+                    HeightRequest="72"
+                    BackgroundColor="#F8FAFC"
+                    TextColor="#0F172A"
+                    PlaceholderColor="#94A3B8"
+                    FontSize="15" />
+
+                <Button
+                    x:Name="SendButton"
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    Text="Kirim"
+                    Clicked="OnSendClicked"
+                    BackgroundColor="#DC2626"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="18"
+                    WidthRequest="105"
+                    HeightRequest="62" />
+
+                <Label
+                    x:Name="StatusLabel"
+                    Grid.Row="1"
+                    Grid.ColumnSpan="2"
+                    Text=""
+                    FontSize="12"
+                    TextColor="#64748B"
+                    Margin="4,4,0,0" />
+
+            </Grid>
+        </Border>
+
+    </Grid>
+</ContentPage>
